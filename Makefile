@@ -134,19 +134,8 @@ docker-push: docker
 
 # Full release: npm publish + Docker image + GitHub binaries
 release:
-	@echo "Submitting CLASP release workflow to iad-ci..."
-	kubectl --kubeconfig=/home/coding/.kube/iad-ci.kubeconfig create -f - <<EOF
-	apiVersion: argoproj.io/v1alpha1
-	kind: Workflow
-	metadata:
-	  generateName: clasp-release-
-	  namespace: argo-workflows
-	spec:
-	  workflowTemplateRef:
-	    name: clasp-build
-	EOF
-	@echo "Release workflow submitted!"
-	@echo "Monitor at: https://argo-ci.ardenone.com"
+	@echo "Releases come from the ci lane's webhook triggers once clasp-build is ported (move-list row 60, declarat-33d4f455)." >&2
+	@exit 1
 
 # Build and run with docker-compose
 compose-up:
