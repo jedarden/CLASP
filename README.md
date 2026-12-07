@@ -108,10 +108,9 @@ clasp -provider custom -model llama3.1
 
 ## CI
 
-Builds and releases run on **Argo Workflows** in the `iad-ci` cluster (GitHub Actions are disabled organization-wide).
+Builds and releases run on **Argo Workflows** (GitHub Actions are disabled organization-wide). The former host, iad-ci, is retired (2026-12-08); CI runs on the Argo Workflows `ci` lane on ardenone-cluster (namespace `ci`, shared templates under `declarative-config/k8s/ardenone-cluster/ci/`, triggers via `argo-events/ci-generic-sensor.yml`; read-only status `kubectl --server=http://traefik-ardenone-cluster:8001 -n ci get workflows`).
 
-- **Workflow template**: `clasp-workflowtemplate.yml` in [`jedarden/declarative-config`](https://git.ardenone.com/jedarden/declarative-config)
-- **ArgoCD UI**: https://argo-ci.ardenone.com (VPN only)
+- **Workflow template**: `clasp-workflowtemplate.yml` in [`jedarden/declarative-config`](https://git.ardenone.com/jedarden/declarative-config) (iad-ci). Per `docs/spot-exit/ci-move-list.md` row 60 it is **not ported to ardenone-cluster**, tracked by `declarat-33d4f455`; until then no automatic build or release runs.
 - **Results**: Docker images pushed to `ghcr.io/jedarden/clasp:<version>`, binaries published to [GitHub Releases](https://github.com/jedarden/CLASP/releases)
 
 The workflow builds multi-architecture Docker images, runs tests, and publishes releases automatically on push to `main`.
